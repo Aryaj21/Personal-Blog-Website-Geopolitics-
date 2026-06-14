@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arya Jambhorkar — Geopolitical Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0d0b;
+    --paper: #f5f0e8;
+    --paper2: #ede8de;
+    --accent: #b5200d;
+    --muted: #6b6456;
+    --border: #c8bfaf;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px; line-height: 1.7; min-height: 100vh; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+  .masthead { border-bottom: 3px double var(--ink); text-align: center; }
+  .masthead-title { padding: 32px 48px 20px; }
+  .masthead-title h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900; letter-spacing: -0.02em; line-height: 0.95; color: var(--ink);
+  }
+  .masthead-title h1 em { font-style: italic; color: var(--accent); }
+  .tagline {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted); margin-top: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+  }
+  .tagline::before, .tagline::after { content: ''; display: block; width: 60px; height: 1px; background: var(--border); }
+  .masthead-rule { display: flex; align-items: center; margin: 16px 0 0; }
+  .masthead-rule span { flex: 1; height: 1px; background: var(--ink); }
+  .masthead-rule em { width: 8px; height: 8px; background: var(--accent); transform: rotate(45deg); margin: 0 12px; }
+  nav {
+    border-bottom: 1px solid var(--border); padding: 12px 48px;
+    display: flex; gap: 32px; justify-content: center; background: var(--paper);
+  }
+  nav a {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none; color: var(--muted);
+    transition: color 0.2s; padding: 4px 0; position: relative;
+  }
+  nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s; }
+  nav a:hover { color: var(--ink); }
+  nav a:hover::after { width: 100%; }
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr; max-width: 1200px;
+    margin: 0 auto; border-bottom: 1px solid var(--border);
+  }
+  .article-thumb {
+    width: 100%; aspect-ratio: 16/9; overflow: hidden;
+    border-bottom: 1px solid var(--border); background: var(--paper); flex-shrink: 0;
+  }
+  .article-thumb svg { width: 100%; height: 100%; display: block; }
+  .hero-text {
+    border-right: 1px solid var(--border); display: flex;
+    flex-direction: column; cursor: pointer; transition: background 0.25s;
+  }
+  .hero-text:hover { background: var(--paper2); }
+  .hero-text .text-inner { padding: 32px 40px 36px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+  .hero-label {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--accent); }
+  .hero-text h2 {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.5rem);
+    font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 16px; color: var(--ink);
+  }
+  .hero-text h2 em { font-style: italic; color: var(--accent); }
+  .hero-excerpt { font-size: 16px; line-height: 1.75; color: #3a342c; margin-bottom: 20px; flex: 1; }
+  .hero-meta {
+    display: flex; justify-content: space-between; align-items: center; padding-top: 14px;
+    border-top: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .read-more { color: var(--accent); display: flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+  .hero-text:hover .read-more { gap: 10px; }
+  .hero-side { display: flex; flex-direction: column; }
+  .side-article { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.25s; flex: 1; display: flex; flex-direction: column; }
+  .side-article:last-child { border-bottom: none; }
+  .side-article:hover { background: var(--paper2); }
+  .side-article .text-inner { padding: 24px 32px 28px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+  .side-article h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; line-height: 1.25; margin-bottom: 8px; color: var(--ink); }
+  .side-article h3 em { font-style: italic; color: var(--accent); }
+  .side-excerpt { font-size: 14px; line-height: 1.7; color: #4a4237; margin-bottom: 12px; }
+  .side-article .article-thumb { aspect-ratio: 16/7; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(10,9,7,0.85); z-index: 100;
+    display: none; align-items: flex-start; justify-content: center; padding: 40px 20px;
+    overflow-y: auto; backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.35s;
+  }
+  .overlay.active { display: flex; }
+  .overlay.visible { opacity: 1; }
+  .modal {
+    background: var(--paper); max-width: 550px; width: 100%; position: relative;
+    transform: translateY(30px); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    border-top: 4px solid var(--accent); box-shadow: 0 40px 100px rgba(0,0,0,0.5); overflow: hidden;
+  }
+  .overlay.visible .modal { transform: translateY(0); }
+  .modal-illustration { width: 100%; aspect-ratio: 1/1; overflow: hidden; background: var(--ink); }
+  .modal-illustration svg { width: 100%; height: 100%; display: block; }
+  .modal-inner { padding: 48px 56px 56px; }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px; background: rgba(14,13,11,0.7);
+    border: 1px solid rgba(200,191,175,0.3); cursor: pointer; font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--paper);
+    padding: 6px 12px; transition: all 0.2s; z-index: 2;
+  }
+  .modal-close:hover { background: var(--accent); border-color: var(--accent); }
+  .modal-label {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--accent); }
+  .modal h2 {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 20px; color: var(--ink);
+  }
+  .modal h2 em { font-style: italic; color: var(--accent); }
+  .modal-meta {
+    display: flex; gap: 20px; padding: 14px 0; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); margin-bottom: 32px; font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  }
+  .modal-body { font-size: 17px; line-height: 1.9; color: #2a241e; }
+  .modal-body p { margin-bottom: 1.4em; }
+  .modal-body p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif; font-size: 4.5rem; font-weight: 900; float: left;
+    line-height: 0.8; margin: 0.05em 0.1em 0 0; color: var(--accent);
+  }
+  footer { background: var(--ink); color: #8a8070; padding: 28px 48px; text-align: center; margin-top: 80px; border-top: 3px double var(--accent); }
+  footer p { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .masthead-title { animation: fadeUp 0.8s ease both; }
+  .hero { animation: fadeUp 0.9s 0.1s ease both; }
+  @media (max-width: 768px) {
+    .masthead-title { padding: 24px 20px 16px; }
+    nav { padding: 12px 20px; gap: 20px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-text .text-inner { padding: 24px 20px; }
+    .side-article .text-inner { padding: 20px; }
+    .modal-inner { padding: 32px 24px 40px; }
+    footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-title">
+    <h1><em>Arya</em> Jambhorkar</h1>
+    <div class="tagline">Geopolitics · Economics · Power</div>
+    <div class="masthead-rule"><span></span><em></em><span></span></div>
+  </div>
+</header>
+
+<nav>
+  <a href="#articles">Articles</a>
+  <a href="#about">About</a>
+</nav>
+
+<main id="articles">
+  <div class="hero">
+
+    <div class="hero-text" onclick="openArticle(0)" role="button" tabindex="0">
+      <div class="article-thumb">
+        <img src="images/wars.jpg" alt="Wars: The Ultimate American Startup" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+      </div>
+      <div class="text-inner">
+        <div>
+          <div class="hero-label">Defence & Economics</div>
+          <h2>Wars: The <em>Ultimate</em> American Startup</h2>
+          <p class="hero-excerpt">I recently stumbled upon a wonderful video on YouTube titled "How America Funds Wars to make Money" by Think School and it immediately hit my conscience. The Trump Administration takes pride in reiterating that they have ended several wars. However, in most of these cases, America is the only one responsible for escalating the situation in the first place.</p>
+        </div>
+        <div class="hero-meta">
+          <span>Article by Arya Jambhorkar</span>
+          <span class="read-more">Read Essay →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-side">
+
+      <div class="side-article" onclick="openArticle(1)" role="button" tabindex="0">
+        <div class="article-thumb">
+          <img src="images/gold.jpg" alt="Gold Prices Have Been Surging, and How" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;"> 
+        </div>
+        <div class="text-inner">
+          <div>
+            <div class="hero-label">Global Finance</div>
+            <h3>Gold Prices Have Been <em>Surging,</em> and How</h3>
+            <p class="side-excerpt">The two most valuable commodities in the world are oil and gold. India has increased its gold reserves from 661 tonnes in 2020 to 879 tonnes in 2025. While the Nifty and Sensex have returned 117% and 108%, respectively, gold has returned a whopping 165% over the last five years.</p>
+          </div>
+          <div class="hero-meta">
+            <span>Article by Arya Jambhorkar</span>
+            <span class="read-more">Read →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-article" onclick="openArticle(2)" role="button" tabindex="0">
+        <div class="article-thumb">
+          <img src="images/balochistan.jpg" alt="The Many Faces of Balochistan's Conflict" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+        </div>
+        <div class="text-inner">
+          <div>
+            <div class="hero-label">South Asia</div>
+            <h3>The Many Faces of <em>Balochistan's</em> Conflict</h3>
+            <p class="side-excerpt">Balochistan occupies 44% of Pakistan's landmass; it produces 25% of Pakistan's gas supply and has a whopping $1 trillion worth of natural resources. Balochistan's geostrategic location makes it the golden corridor for trade with South Asia, Central Asia, and the Middle East.</p>
+          </div>
+          <div class="hero-meta">
+            <span>Article by Arya Jambhorkar</span>
+            <span class="read-more">Read →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<section id="about" style="max-width: 760px; margin: 0 auto; padding: 60px 24px 20px; border-top: 1px solid var(--border);">
+  <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 20px; color: var(--ink);">
+    About
+  </h2>
+  <p style="font-size: 16px; line-height: 1.8; color: #5c5448; margin-bottom: 16px;">
+    I'm Arya Jambhorkar, a final-year B. Tech Information Technology student at Manipal Institute of Technology, Manipal. Apart from my academics, I have a deep interest in geopolitics, and I enjoy reading and writing about global affairs. I have written these few articles and made these illustrations out of my own interest in the subject, and I hope you like them :))
+  </p>
+  <p style="font-size: 16px; line-height: 1.8; color: #5c5448; margin-top: 16px;">
+  <a href="https://www.linkedin.com/in/arya-jambhorkar/" target="_blank" 
+     style="color: var(--accent); text-decoration: none;">LinkedIn ↗</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:aryajambhorkar21@gmail.com" style="color: var(--accent); text-decoration: none;">Email ↗</a>
+</p>
+
+</section>
+
+<footer>
+  <p>Arya Jambhorkar · Independent geopolitical analysis</p>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeArticle()">✕ Close</button>
+    <div class="modal-illustration" id="modal-illustration"></div>
+    <div class="modal-inner">
+      <div class="modal-label" id="modal-label"></div>
+      <h2 id="modal-title"></h2>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const illustrations = [
+  `<div style="position:relative;width:100%;height:100%;">
+   <img src="images/wars.jpg" style="width:100%;height:100%;object-fit:contain;display:block;">
+   <span style="position:absolute;bottom:10px;right:14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#000;text-shadow:0 1px 2px rgba(255,255,255,0.5);">Illustration by Arya Jambhorkar</span>
+ </div>`,
+  `<div style="position:relative;width:100%;height:100%;">
+   <img src="images/gold.jpg" style="width:100%;height:100%;object-fit:contain;display:block;">
+   <span style="position:absolute;bottom:10px;right:14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#000;text-shadow:0 1px 2px rgba(255,255,255,0.5);">Illustration by Arya Jambhorkar</span>
+ </div>`
+,
+  `<div style="position:relative;width:100%;height:100%;">
+   <img src="images/balochistan.jpg" style="width:100%;height:100%;object-fit:contain;display:block;">
+   <span style="position:absolute;bottom:10px;right:14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.6);">Illustration by Arya Jambhorkar</span>
+ </div>`
+]
+const articles = [
+  {
+    label: "Defence & Economics",
+    title: "Wars: The <em>Ultimate</em> American Startup",
+    meta: ["Arya Jambhorkar", "Defence & Economics", "5/11/2025"],
+    body: `<p>I recently stumbled upon a wonderful video on YouTube titled "How America Funds Wars to make Money" by the <em>Think School</em> and it immediately hit my conscience. The Trump Administration takes pride in reiterating that they have ended several wars including Cambodia–Thailand, Kosovo–Serbia, Pakistan–India, Congo–Rwanda, Israel–Iran, Armenia–Azerbaijan and Egypt–Ethiopia. However, in most of these cases, America is the only one responsible for escalating the situation in the first place.</p>
+    <p>Every time America brags about being the peacemaker in situations of global turmoil, the stocks of its weapon manufacturing companies rise exponentially. The US-based company that manufactured arms and ammunition for the Vietnam War made a record profit of $160 to $190 million during the vicious war. After 9/11, when America invaded Iraq and Afghanistan, the stock prices of Lockheed Martin Corp, a US-based defence aircraft manufacturing company, shot up by almost 900% from 2001 to 2020.</p>
+    <p>During the Second World War, the US was actually quite uninterested in the war and its effects. In fact, its military was ranked 19th in the world in terms of size, even lower than that of Portugal's. The US was, on the other hand, more interested in making money out of the war. America targeted Japan by cutting off its oil exposure, freezing its bank accounts and assets in American banks, and supplying military arms to its rival China. Subsequently, due to the immense economic pressure, Japan attacked the US Naval Base at Pearl Harbor on the 7th of December 1941, killing over 2,400 Americans.</p>
+    <p>Now, the US declared a full-fledged war against Japan and encouraged the production of aircraft, guns and ammunition within its country. However, since the Americans were never really interested in warfare, the companies there feared that the war would be revoked anytime and the government would dissolve the contracts, pushing the companies into bankruptcy. To overcome this fear, the US government introduced the <strong>Guaranteed Profit Contract Strategy</strong>. Under this scheme, even if the war had been revoked midway, the government would still have paid the total cost incurred by the companies till that time, plus an additional fixed percentage as profit.</p>
+    <p>Subsequently, America turned from a sleeping giant into a roaring beast in terms of military production. It invested a huge sum of $2 billion ($30 billion in today's terms) in the Manhattan Project, which later culminated in the horrendous bombings at Hiroshima and Nagasaki on the 6th and 9th of August 1945. By 1945, the US had managed to have the largest Navy and Air Force in the world and it became so dependent on military production that 40% of its GDP came from defence manufacturing and 13% of its population was involved in jobs related to war material production.</p>
+    <p>The USA could not have afforded to leave such a large chunk of its people unemployed, and so to keep its defence industry ever flourishing, it decided to create, escalate and sponsor conflicts around the world.</p>
+    <p>The first enemy that America invented was the Soviet Union. Soviet Russia was a huge supporter of Communism and the US took this very thing to its advantage. By 1947, the US leaders had declared that they would fight Communism anywhere in the world by any means possible. They portrayed this as a "Democracy vs. Communism" conflict and that it was their moral duty to fight against it. The 34th US President, Dwight D. Eisenhower, had actually warned the nation about the famous theory of the <strong>Military Industrial Complex</strong>, a circle of influence in the US wherein defence companies fund politicians and their campaigns, who in turn play a role in increasing military budgets. These increased budgets ultimately benefit the defence companies and the retired generals who go on to assume important positions in these companies.</p>
+    <p>Later in 1954, Vietnam split into two halves, the communist North Vietnam headed by Ho Chi Minh and the non-communist South Vietnam led by Ngo Dinh Diem. Earlier totally unbothered about Vietnam’s existence, the USA suddenly felt the need to interfere in their business.Between 1961 and 1972, America had over 5,36,000 soldiers stationed in Vietnam. In the decade of 1960s, the US spent over $50 to $90 every year, in today’s USD, for the Vietnam war. Bell Textron, an American helicopter company, built around 16,000 helicopters during that time and its sales shot up from $150 million in 1962 to $2 billion in 1967. Brown &amp; Root, again a US based company, bagged a $380 million contract to build airports, roads, hospitals and other facilities just for the US troops in Vietnam. While the US companies continued to climb up the revenue ladder, about 4 million citizens died in Vietnam during the 19-year violent war. The US later went on to fund the Gulf War between Iraq and Iran in the years 1990 and 1991. In fact, the USA had initially funded Saddam Hussein and made him the President of Iraq. However, later, when Hussein went on to invade Kuwait in the year 1990, USA realised that their plan had backfired. Then they themselves captured and executed Hussein by declaring him a terrorist. The 20-year long stint of the US in Afghanistan and the Russia-Ukraine War also raise questions about USA’s intentions.</p>
+    <p>In conclusion, countries that America has had conflicts with were definitely not always right in their place. Perhaps they were ideologically and fundamentally wrong at many instances. However, it is quite an established fact that whenever the US has created new enemies or picked sides during existing conflicts, it has made the situation worse. While countries stare into an economic and political abyss during times of great destruction and despair, America is almost always busy printing money with the help of its military machinery. Wars mean destruction to some, but to the US, they are its ultimate startup.</p>`
+  },
+  {
+    label: "Global Finance",
+    title: "Gold Prices Have Been <em>Surging,</em> and How",
+    meta: ["Arya Jambhorkar", "Finance · Geopolitics", "01/02/2026"],
+    body: `<p>The two most valuable commodities in the world are oil and gold. India has increased its gold reserves from 661 tonnes in 2020 to 879 tonnes in 2025. While the Nifty and Sensex have returned 117% and 108% respectively, gold has returned a whopping 165% over the last five years. Countries such as China, Russia, Turkey and Japan have also been significantly increasing their reserves of the precious yellow metal over the last few years.</p>
+    <p>By the end of World War II, while all other nations were staring into an abyss of economic bankruptcy, the USA held over 66% of the world's gold reserves. Since America had so much gold, it proposed that the US dollar was the safest bet to become the world's standard currency, as it would never lose its value. The <strong>Bretton Woods Agreement of 1944</strong> established that the US dollar was the dominant reserve currency and that the USA would sell one ounce of gold for $35.</p>
+    <p>Everything was going well until 1971, when American President Richard Nixon suddenly announced that the USA would print as many dollars as it wanted and no other nation had the right to question it. This left the whole world in awe. This essentially meant that the dollars other countries were so fervently pursuing were left with little to no value, because America no longer needed other countries' dollars in exchange for gold or anything else.</p>
+    <p>Subsequently, nations decided to acquire gold because it cannot be printed, unlike paper money. Hence, the years from 1971 to 1980 saw the greatest surge in gold prices, increasing from $167 to $932 per ounce over the decade.</p>
+    <p>Recently, when Russia invaded Ukraine in 2022, Western nations froze about $300 billion in Russian Central Bank assets. This led to fear among other nations that Western nations could cause such trouble for them too in the near future. Thus, instigating them to acquire more and more gold instead, again increasing gold rates in turn.</p>
+    <p>Statistics show that gold prices have skyrocketed every time there has been a global crisis, whether it be the Gulf War, the Iraq War, the 9/11 attacks, or the 2008 financial crisis. Gold can neither be printed in excess nor frozen; it is also easy to store, and hence it has been people's apple of the eye during geopolitical disturbances.</p>
+    <p>By now, it is a well-established fact that instabilities lead to an escalation in gold prices. This raises a fundamental question: will gold rates fall when these instabilities are ruled out of the world? The short answer is: instabilities are going to prevail, always. If nations, central banks, and citizens have trusted gold in the past during times of turmoil, they will have to keep trusting it over and over again. Rarely would there be short-lived moments of peace, but as a whole, tensions are going to be there, which would always contribute to the rallying of gold.</p>`
+  },
+  {
+    label: "South Asia",
+    title: "The Many Faces of <em>Balochistan's</em> Conflict",
+    meta: ["Arya Jambhorkar", "South Asia · Security","25/03/2026"],
+    body: `<p>Balochistan occupies 44% of Pakistan's landmass; it produces 25% of Pakistan's gas supply and has a whopping $1 trillion worth of natural resources. Balochistan's geostrategic location makes it the golden corridor for trade with South Asia, Central Asia and the Middle East.</p>
+    <p>The Gwadar Port in Balochistan is one of Pakistan's most critical infrastructural assets. The Strait of Hormuz, widely regarded as one of the busiest and most critical chokepoints in the world, is only a few hours away from the Gwadar Port. Almost 25% of the world's oil trade passes through the Strait of Hormuz; hence, Pakistan collects enormous revenue from port fees, transit taxes, customs duties and local economic activity there.</p>
+    <p>While Balochistan sits on untold amounts of wealth, the common people there still stare into an abyss of economic and political instability. While Pakistan's average national poverty and unemployment rates are almost 39% and 11%, Balochistan has reached a staggering 70% and 61% poverty and unemployment rates respectively.</p>
+    <p>The Balochi population was earlier led to believe that the <strong>China-Pakistan Economic Corridor (CPEC)</strong> would bring heaps of opportunities for them, but now it is evident that CPEC is providing employment only to Chinese nationals in Balochistan. The <strong>Balochistan Liberation Army (BLA)</strong> regularly exercises powerful insurgent attacks against Pakistan, as it does not wish to see Islamabad fill its pockets with the gold and uranium stripped out of the Balochi mountains, while Baloch's own people suffer due to poor healthcare and education infrastructure. Islamabad dubs this violence as anti-national and falsely accuses elected Balochi leaders of being perpetrators of crime.</p>
+    <p>Prima facie, the Balochistan Conflict seems to be only a militant issue, but in reality, it also involves a politically conscious and increasingly assertive middle class. The grievances there reflect structural differences between the State and the people, enforced disappearances, economic marginalisation, and a deep sense of deprivation.</p>
+    <p>India should refrain from overt involvement in Balochistan, which could internationalise internal conflicts or legitimise narratives of external interference. However, at the same time, India should continue its sustained intelligence monitoring and strategic awareness in the region, as Balochistan's independence in the future would benefit India in many ways.</p>`
+  }
+];
+
+function openArticle(i) {
+  const a = articles[i];
+  document.getElementById('modal-label').innerHTML = a.label;
+  document.getElementById('modal-title').innerHTML = a.title;
+  document.getElementById('modal-meta').innerHTML = a.meta.map(m => `<span>${m}</span>`).join('');
+  document.getElementById('modal-body').innerHTML = a.body;
+  document.getElementById('modal-illustration').innerHTML = illustrations[i];
+  const overlay = document.getElementById('overlay');
+  overlay.style.display = 'flex';
+  requestAnimationFrame(() => { overlay.classList.add('active', 'visible'); });
+  document.body.style.overflow = 'hidden';
+}
+
+function closeArticle() {
+  const overlay = document.getElementById('overlay');
+  overlay.classList.remove('visible');
+  setTimeout(() => {
+    overlay.classList.remove('active');
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }, 350);
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closeArticle();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArticle(); });
+
+document.querySelectorAll('[role="button"]').forEach(el => {
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+});
+</script>
+</body>
+</html>
